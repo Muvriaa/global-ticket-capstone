@@ -1,4 +1,4 @@
-export const BASE_URL = process.env.BASE_URL ?? 'http://127.0.0.1:8787';
+export const BASE_URL = process.env.LOCAL_TEST_BASE_URL ?? 'http://127.0.0.1:8787';
 export const ADMIN_TOKEN = process.env.ADMIN_TOKEN ?? '';
 export async function api(path: string, init: RequestInit = {}) {
   const method = (init.method ?? 'GET').toUpperCase();
