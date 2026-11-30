@@ -97,7 +97,7 @@ The project uses:
 
 ### 9. Repository
 
-GitHub repository URL: Not yet configured.
+GitHub repository URL: https://github.com/Muvriaa/global-ticket-capstone
 
 ### 10. OpenClaw Project Path
 
