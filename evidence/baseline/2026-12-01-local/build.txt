@@ -1,0 +1,12 @@
+
+> global-ticket-capstone@1.0.0 build
+> npm run build:client
+
+
+> global-ticket-capstone@1.0.0 build:client
+> esbuild client/main.tsx --bundle --jsx=automatic --format=esm --target=es2022 --minify --outfile=public/assets/app.js
+
+
+  public/assets/app.js  225.1kb
+
+⚡ Done in 42ms

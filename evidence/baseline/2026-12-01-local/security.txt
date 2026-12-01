@@ -1,0 +1,13 @@
+
+> global-ticket-capstone@1.0.0 test:security
+> vitest run --project security
+
+
+ RUN  v3.2.7 <USER_HOME>/Downloads/global-ticket-capstone
+
+ ✓ |security| tests/security/auth.test.ts (2 tests) 66ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  22:06:49
+   Duration  371ms (transform 37ms, setup 0ms, collect 26ms, tests 66ms, environment 0ms, prepare 75ms)
