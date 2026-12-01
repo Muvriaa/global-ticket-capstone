@@ -1,0 +1,12 @@
+
+> global-ticket-capstone@1.0.0 kv:seed:local
+> wrangler kv bulk put seeds/kv-seed.json --binding=APP_KV --local --config .wrangler/v1-evidence-20261201/wrangler.json --persist-to .wrangler/v1-evidence-20261201/state
+
+
+ ⛅️ wrangler 4.169.1
+────────────────────
+Resource location: local
+
+Use --remote if you want to access the remote instance.
+
+Success!
