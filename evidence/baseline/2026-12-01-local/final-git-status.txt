@@ -1,0 +1,7 @@
+ M docs/browser-test-report.md
+ M docs/traceability-matrix.md
+ M docs/verification-status.md
+ M specs/001-v1-baseline/spec.md
+ M tests/ui/App.test.tsx
+?? docs/v1-local-baseline-verification.md
+?? evidence/baseline/2026-12-01-local/

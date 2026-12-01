@@ -1,0 +1,1 @@
+Browser status: managed Chromium available, initially not running. Tabs: empty. Open http://127.0.0.1:18879/ label v1-local-evidence failed: browser navigation blocked by policy. No browser journey or screenshot produced; no policy bypass attempted.

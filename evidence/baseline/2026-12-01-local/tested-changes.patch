@@ -1,0 +1,28 @@
+diff --git a/tests/ui/App.test.tsx b/tests/ui/App.test.tsx
+index d343a92..89b348d 100644
+--- a/tests/ui/App.test.tsx
++++ b/tests/ui/App.test.tsx
+@@ -63,6 +63,23 @@ describe('v1.0 React browser', () => {
+     expect((screen.getByLabelText(/Number of seats/) as HTMLInputElement).validity.rangeOverflow).toBe(true);
+     expect(createReservation).not.toHaveBeenCalled();
+   });
++  it('shows a network failure while loading events', async () => {
++    vi.mocked(getEvents).mockRejectedValue(new Error('Network unavailable'));
++    render(<App />);
++    expect(await screen.findByText('Network unavailable')).toBeTruthy();
++    expect(screen.queryByLabelText('Reservation confirmation')).toBeNull();
++  });
++  it('shows invalid cancellation code without claiming success', async () => {
++    const u = userEvent.setup();
++    vi.mocked(cancelReservation).mockRejectedValue(new ApiError(404, 'Not found'));
++    render(<App />);
++    await screen.findByRole('button', { name: /Concert/ });
++    await u.type(screen.getByLabelText('Reservation ID'), 'unknown-reservation');
++    await u.type(screen.getByLabelText('Private cancellation code'), 'invalid-code');
++    await u.click(screen.getByRole('button', { name: /^Cancel reservation$/ }));
++    expect(await screen.findByText('Reservation not found or code invalid.')).toBeTruthy();
++    expect(screen.queryByLabelText('Reservation confirmation')).toBeNull();
++  });
+   it('shows 409 without inventing a successful booking', async () => {
+     const u = userEvent.setup(); vi.mocked(createReservation).mockRejectedValue(new ApiError(409, 'Sold out'));
+     render(<App />);

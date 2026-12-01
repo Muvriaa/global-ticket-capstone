@@ -1,0 +1,9 @@
+{
+  "original_state_metadata_unchanged": false,
+  "original_state_files": 25,
+  "own_worker_port_closed": true,
+  "head": "2a70a26592cd8e8e35c4267fdf0876750154e0a8",
+  "preserved_chg001_head": "dab3a1b31f346ac8122fd8436fe6ecc44e4e9ba5",
+  "application_and_lock_diff": "",
+  "ephemeral_token_absent_from_evidence": true
+}

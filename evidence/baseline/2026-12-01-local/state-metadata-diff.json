@@ -1,0 +1,68 @@
+[
+  {
+    "path": ".wrangler/state/v3/cache/miniflare-CacheObject/metadata.sqlite-shm",
+    "before": [
+      32768,
+      1796051640373617904
+    ],
+    "after": [
+      32768,
+      1796133963664197171
+    ]
+  },
+  {
+    "path": ".wrangler/state/v3/d1/miniflare-D1DatabaseObject/metadata.sqlite-shm",
+    "before": [
+      32768,
+      1796051640377133820
+    ],
+    "after": [
+      32768,
+      1796133963665169659
+    ]
+  },
+  {
+    "path": ".wrangler/state/v3/flagship/miniflare-flagship-FlagshipObject/metadata.sqlite-shm",
+    "before": [
+      32768,
+      1796051640380341036
+    ],
+    "after": [
+      32768,
+      1796133963668169287
+    ]
+  },
+  {
+    "path": ".wrangler/state/v3/kv/miniflare-KVNamespaceObject/metadata.sqlite-shm",
+    "before": [
+      32768,
+      1796051640377990800
+    ],
+    "after": [
+      32768,
+      1796133963666259103
+    ]
+  },
+  {
+    "path": ".wrangler/state/v3/observability/miniflare-wobs-trace-store/metadata.sqlite-shm",
+    "before": [
+      32768,
+      1796051640383037431
+    ],
+    "after": [
+      32768,
+      1796133963670237718
+    ]
+  },
+  {
+    "path": ".wrangler/state/v3/r2/miniflare-R2BucketObject/metadata.sqlite-shm",
+    "before": [
+      32768,
+      1796051640379272478
+    ],
+    "after": [
+      32768,
+      1796133963667254382
+    ]
+  }
+]

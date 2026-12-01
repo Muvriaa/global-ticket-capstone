@@ -1,0 +1,77 @@
+[
+  {
+    "name": "generate-types",
+    "command": [
+      "npm",
+      "run",
+      "generate-types",
+      "--",
+      "--config",
+      ".wrangler/v1-evidence-20261201/wrangler.json"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "tsc-worker",
+    "command": [
+      "./node_modules/.bin/tsc",
+      "-p",
+      "tsconfig.json"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "tsc-client",
+    "command": [
+      "./node_modules/.bin/tsc",
+      "-p",
+      "client/tsconfig.json"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "tsc-tests",
+    "command": [
+      "./node_modules/.bin/tsc",
+      "-p",
+      "tests/tsconfig.json"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "build",
+    "command": [
+      "npm",
+      "run",
+      "build"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "unit",
+    "command": [
+      "npm",
+      "run",
+      "test:unit"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "ui-original",
+    "command": [
+      "npm",
+      "run",
+      "test:ui"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "audit",
+    "command": [
+      "npm",
+      "audit",
+      "--json"
+    ],
+    "exit": 1
+  }
+]

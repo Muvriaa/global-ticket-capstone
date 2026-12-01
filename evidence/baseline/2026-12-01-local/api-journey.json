@@ -1,0 +1,30 @@
+[
+  {
+    "step": "create synthetic event",
+    "http": 201,
+    "remaining": 2
+  },
+  {
+    "step": "reserve one",
+    "http": 201,
+    "remaining": 1,
+    "seatCount": 1,
+    "receipt_id_present": true,
+    "private_code_present": true
+  },
+  {
+    "step": "invalid cancellation",
+    "http": 404,
+    "remaining": 1
+  },
+  {
+    "step": "valid cancellation",
+    "http": 200,
+    "remaining": 2
+  },
+  {
+    "step": "reused cancellation",
+    "http": 404,
+    "remaining": 2
+  }
+]

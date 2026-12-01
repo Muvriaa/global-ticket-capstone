@@ -1,0 +1,13 @@
+
+> global-ticket-capstone@1.0.0 test:ui
+> vitest run --project ui
+
+
+ RUN  v3.2.7 <USER_HOME>/Downloads/global-ticket-capstone
+
+ ✓ |ui| tests/ui/App.test.tsx (5 tests) 469ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  22:06:04
+   Duration  1.30s (transform 70ms, setup 0ms, collect 197ms, tests 469ms, environment 367ms, prepare 76ms)

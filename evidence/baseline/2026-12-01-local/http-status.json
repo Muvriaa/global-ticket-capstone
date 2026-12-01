@@ -1,0 +1,32 @@
+[
+  {
+    "path": "/",
+    "status": 200,
+    "content_type": "text/html; charset=utf-8"
+  },
+  {
+    "path": "/styles.css",
+    "status": 200,
+    "content_type": "text/css; charset=utf-8"
+  },
+  {
+    "path": "/assets/app.js",
+    "status": 200,
+    "content_type": "text/javascript; charset=utf-8"
+  },
+  {
+    "path": "/api/health",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8"
+  },
+  {
+    "path": "/api/events",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8"
+  },
+  {
+    "path": "/api/config",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8"
+  }
+]

@@ -1,5 +1,7 @@
 # Lab 0 Browser Verification Report
 
+> 2026-12-01 follow-up: [isolated local verification](v1-local-baseline-verification.md) adds actual automated/API/asset evidence. The new real-browser attempt was blocked by browser navigation policy; no new browser PASS is claimed. The November 30 observations below are preserved as historical, not retested browser evidence.
+
 ## Environment
 - Date: November 30, 2026
 - Repository: global-ticket-capstone

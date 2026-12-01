@@ -1,0 +1,51 @@
+[
+  {
+    "name": "ui",
+    "command": [
+      "npm",
+      "run",
+      "test:ui"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "integration",
+    "command": [
+      "npm",
+      "run",
+      "test:integration"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "regression",
+    "command": [
+      "npm",
+      "run",
+      "test:regression"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "concurrency",
+    "command": [
+      "npm",
+      "run",
+      "test:concurrency"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "security",
+    "command": [
+      "npm",
+      "run",
+      "test:security"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "tsc-tests-final",
+    "exit": 0
+  }
+]
