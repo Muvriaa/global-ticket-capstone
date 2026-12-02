@@ -6,7 +6,7 @@
 - Real redacted evidence: `../../evidence/`
 - External sources: `external-references.md`
 
-## Session 1 v1.0 provenance — 2026-11-30
+## Historical Session 1 v1.0 provenance — 2026-11-30
 
 Links are pinned to inspected commits, not moving branch heads. PR states below are student-reported unless explicitly corroborated by local Git history. Live GitHub reviews and current-head checks were not inspected.
 
@@ -32,3 +32,9 @@ Links are pinned to inspected commits, not moving branch heads. PR states below 
 ### Remaining course evidence
 
 The Wiki now identifies constitution, specification, architecture, commit provenance, and recorded tests without changing their approval status. Still needed through the appropriate review workflow: specification approval and complete API contract; reviewed baseline/tag; redacted command outputs and CI run links; tested application SHA for Session 1; asset HTTP evidence; invalid-code and network/API-failure browser results; and review of architecture/UX/plan/tasks completeness. These gaps are not repaired by asserting PASS in the Wiki.
+
+## 2026-12-01 source update
+
+The historical absence statements above apply to the inspected November 30 tree only. [Merged PR #7](https://github.com/Muvriaa/global-ticket-capstone/pull/7), main 10bd4c24b4c46f2194a19b5c0d70f221862a8cf7, now includes [verification](../../docs/v1-local-baseline-verification.md), [traceability](../../docs/traceability-matrix.md), [observed pending-approval API contract](../../specs/001-v1-baseline/spec.md), and [archive manifest](../../evidence/baseline/2026-12-01-local/SHA256SUMS.json). Main CI run 46668281417 succeeded for that exact main SHA; this is existing remote evidence, not a fresh full local run.
+
+The archived 27-test local execution, historical student browser journey and policy-blocked new browser attempt must remain distinct. AC-07/browser acceptance, human approvals, development dependency findings and release preparation remain open. Six shared-memory timestamp changes have unknown cause. See [[../session1-architecture-lessons]] for the unchanged Session 1 lesson text, moved to avoid overlap with the independent PR #1 constitution summary.

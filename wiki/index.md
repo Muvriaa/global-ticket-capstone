@@ -11,7 +11,7 @@ This Wiki is a **derived** project Second Brain, not a substitute for approved `
 - [[release-history]]
 - [[sources/source-index]]
 
-Current state: Session 1 v1.0 local verification is reported and documented; review, baseline tagging, and evidence completion remain open. Production has not been deployed. See Current Status and [[sources/source-index]].
+Current state (2026-12-01): PR #7 is merged at 10bd4c2 with archived local verification; human specification/PR approvals, browser completion and release gates remain outstanding. Production is not verified. See the dated update below and [[sources/source-index]].
 
 # Global Ticket Capstone Wiki
 
@@ -37,7 +37,7 @@ Global Event Ticket Reservation System
 - [[incidents-and-fixes]]
 - [[release-history]]
 
-## Current Status
+## Historical Session 1 Status — 2026-11-30
 
 Session 1 — Version 1.0 single-seat baseline; evidence reviewed on 2026-11-30.
 
@@ -70,6 +70,23 @@ Historical results, not fresh execution:
 
 ## Evidence
 
-See [[sources/source-index]] for immutable branch-document links, commit provenance, PR references, course requirements, and evidence limitations. Architecture lessons are in [[architecture-decisions]].
+See [[sources/source-index]] for immutable branch-document links, commit provenance, PR references, course requirements, and evidence limitations. Architecture lessons are in [[session1-architecture-lessons]]; [[architecture-decisions]] is reserved for the independent constitution summary in PR #1.
 
 This Wiki is derived knowledge. It neither approves draft requirements nor authorizes deployment, migrations, v1.1 work, or GitHub settings changes.
+
+## 2026-12-01 reconciliation after PR #7
+
+Main 10bd4c24b4c46f2194a19b5c0d70f221862a8cf7 includes the [local verification report](../docs/v1-local-baseline-verification.md), [AC-01–08 traceability](../docs/traceability-matrix.md), observed API contract (still pending approval) and [sanitized archived outputs](../evidence/baseline/2026-12-01-local/). These supersede the historical claims above that baseline output/API contract/assets are absent. The older observations are retained, not silently rewritten.
+
+- Archived local suites: 27/27 (unit 13, UI 7, integration 3, regression 1, concurrency 1, security 2); constituent TypeScript checks and build passed. Tested base 2a70a26 plus archived UI test patch, not a claim that tests ran on this Wiki commit.
+- Six local GET endpoints/assets returned 200. Real API cancellation negatives and inventory restoration passed; network-error display was mocked in jsdom. The new real-browser attempt was policy-blocked. Student Session 1 browser observations in PR #4 remain separate historical evidence.
+- AC-07 is partial; no browser screenshots/new browser PASS or production smoke claimed. Full audit reports one moderate/two critical development-tool packages; production-only audit reports zero. No dependency upgrade performed.
+- Six existing SQLite shared-memory metadata timestamps changed during that verification; cause unknown. No byte-for-byte default-state preservation claim. See the report and archived metadata comparison.
+- Live main CI [46668281417](https://github.com/Muvriaa/global-ticket-capstone/actions/runs/46668281417) succeeded for exactly 10bd4c24b4c46f2194a19b5c0d70f221862a8cf7. This does not prove this updated PR head, human review, browser acceptance or release approval.
+- PRs #1/#3/#4/#5 were live-checked open with no GitHub reviews before this reconciliation. Constitution ratification remains distinct from PR/spec approval. No release/tag/deployment or v1.1 implementation authorized.
+
+To avoid the proven same-location append conflict between PR #1 and PR #5, the Session 1 lesson text is preserved verbatim in [[session1-architecture-lessons]]. This PR leaves architecture-decisions.md at main's version; PR #1 independently supplies the ratified-principles summary. No cross-PR merge is necessary. Keep both pages and PR #4's student sections during later human-approved integration.
+
+### Integration-preparation checks — 2026-12-03
+
+Resumed on the existing docs/session1-wiki branch after the December 1 main-to-PR sync (eedec79). Fresh local checks on that base plus the Wiki-only reconciliation: npm run test:unit 13/13; npm run test:ui 7/7; tsc -p tsconfig.json, client/tsconfig.json and tests/tsconfig.json all exit 0. These are 20 tests, not a fresh full 27-test run. No Wrangler, HTTP write suites, browser, production smoke or build was run for this documentation-only reconciliation. Application/test/spec/evidence trees match main 10bd4c2 exactly; all 33 archived manifest entries verify. The moved November 30 lesson section is byte-for-byte preserved, and relative Markdown links were checked. PR #1/#3/#4 remain unchanged and individually clean; the combined merge-tree simulation in order #1 → #3 → #4 → #5 succeeded without conflict. Simulation used unreferenced Git objects only, moving no branch: the constitution summary matched #1 exactly, the historical browser section matched #4 exactly alongside PR #7 provenance, and application/spec/archive trees matched main. Recheck mergeability/CI after each actual human-approved merge. Human PR approvals remain missing; this work does not merge any PR.
