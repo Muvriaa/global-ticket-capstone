@@ -63,3 +63,32 @@ Core local Version 1.0 functionality verified through browser testing and automa
 - Evidence: evidence/ci/
 - Production deployment: Not performed
 
+## Session 1 — Reservation Inventory Verification
+
+- Date: November 30, 2026
+- Environment: Local Cloudflare Worker + D1
+- Event: Global Science Workshop
+- Event ID: evt-demo-002
+- Seats before reservation: 35
+- Seats after reservation: 34
+- Seats after cancellation: 35
+- Result: PASS
+- Private cancellation code: Not recorded
+
+## Session 1 — Negative Testing
+
+**Date:** November 30, 2026
+**Environment:** Local React application and Cloudflare Worker
+
+| Test | Scenario | Actual Result | Status |
+|---|---|---|---|
+| T01 | Search for a nonexistent event | Displayed "No matching events." | PASS |
+| T02 | Attempt reservation without selecting an event | Reserve button was disabled | PASS |
+| T03 | Submit an empty email | Browser prevented form submission | PASS |
+| T04 | Submit an invalid email address | Browser rejected the invalid email format | PASS |
+
+**Summary:** All four negative tests passed. No reservation was created during these tests.
+
+**Inventory verification:** Global Science Workshop (`evt-demo-002`) returned to 35 available seats after successful reservation and cancellation.
+
+**Limitations:** Additional negative scenarios, including incorrect cancellation codes, repeated cancellation, and simulated network failures, have not been verified in this Session 1 test round.
