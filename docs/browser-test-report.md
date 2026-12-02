@@ -92,3 +92,32 @@ Core local Version 1.0 functionality verified through browser testing and automa
 **Inventory verification:** Global Science Workshop (`evt-demo-002`) returned to 35 available seats after successful reservation and cancellation.
 
 **Limitations:** Additional negative scenarios, including incorrect cancellation codes, repeated cancellation, and simulated network failures, have not been verified in this Session 1 test round.
+## December 3, 2026 — Safari Browser Acceptance Verification
+
+- Environment: Local Cloudflare Worker, Safari
+- URL: http://127.0.0.1:18999/
+- Tested branch: docs/session1-wiki
+- Tested commit: 60e17a1
+- Final merged baseline: 4f65d19
+- Application source differences between these commits: None in the checked application paths
+
+### Student-observed results
+
+- Event search: PASS — Global Science Workshop appeared.
+- One-seat reservation: PASS.
+- Available seats before reservation: 35.
+- Available seats after reservation: 34.
+- Cancellation: PASS.
+- Available seats after cancellation: 35.
+
+### Screenshots
+
+- evidence/browser/2026-12-03/event-search.png
+- evidence/browser/2026-12-03/inventory-restored.png
+
+### Limitations
+
+Browser observations were reported by the student.
+HTTP status codes were not independently captured in this session.
+The two listed screenshots do not by themselves establish the complete reservation sequence.
+No production deployment was tested.
