@@ -2,7 +2,7 @@
 
 **Review date:** 2026-12-03
 **Target:** Version 1.1 React + TypeScript / Cloudflare Worker, D1, KV
-**Status:** Source review and existing successful local CI are evidenced; request-ID/route-log hardening is proposed in `feature/lab5-safe-observability`, **not deployed to production**. No independent security audit is claimed.
+**Status:** Source review and [successful local CI run 47144804993](https://github.com/Muvriaa/global-ticket-capstone/actions/runs/47144804993) are evidenced for `feature/lab5-safe-observability`. Student reported a successful local Safari retest (three-seat reserve/cancel) on 2026-12-04. The privacy-safe logging hardening is **not deployed to production**. No independent security audit is claimed.
 
 ## Risk and verification matrix
 
@@ -16,7 +16,7 @@
 | Inventory integrity | `src/services/reservations.ts` uses D1 `batch()`, conditional update, and stored count for cancellation; local concurrency and regression suites passed. | Existing automated tests; production mutation testing prohibited |
 | Browser text safety | JSX renders server event titles as text, not raw HTML; `tests/ui/App.test.tsx` includes malicious-title XSS fixture, no created `img`. | UI test passed; CSP is not separately verified |
 | Secrets in browser | `client/App.tsx` keeps cancellation code in temporary React state and removes it after successful cancel. Admin secret is a Worker binding; `.dev.vars` is Git-ignored. | Based on source; full bundle/string and Git secret scans not yet recorded |
-| Sensitive log data | Pre-Lab-5 `src/logging.ts` logged raw path and could include untrusted route identifiers. New branch normalizes URLs, adds server-generated `X-Request-ID`, and logs no bodies/headers. | **Hardening in progress**; needs CI + local runtime evidence and separate deployment approval |
+| Sensitive log data | Pre-Lab-5 `src/logging.ts` logged raw path and could include untrusted route identifiers. New branch normalizes URLs, adds server-generated `X-Request-ID`, and logs no bodies/headers. Unit tests verify redaction and `409` vs `500` classification. | **CI verified; local browser retest student-confirmed.** Actual sanitized runtime log lines not provided; production deployment requires separate approval |
 | Environment separation | CI writes a disposable `.dev.vars` and runs against localhost; `tests/helpers/http.ts` rejects non-local HTTP writes. | Configuration/source inspection; Cloudflare production credential comparison not independently proved |
 | Accessibility | React fields have labels, status with `aria-live`, focus styles in CSS; browser test included three-seat booking. | Manual keyboard navigation and narrow-screen testing **not yet evidenced** |
 | Dependency risk | Earlier `npm audit --omit=dev` had zero production advisories; full dependency tree showed six advisories (1 moderate, 3 high, 2 critical) in prior release report. | Requires a fresh audit and risk decision; no uncontrolled `npm audit fix --force` |
@@ -33,8 +33,8 @@
 
 ## Lab 5 checks / evidence needed
 
-1. Merge the privacy-safe logging change after CI and human review; never silently deploy to production.
-2. Run local Worker and test `X-Request-ID` presence, redacted route names and classification. Use test-only data; keep only sanitized evidence in Git.
+1. CI on branch passed, and student confirmed the local browser still works. Preserve the required human code-review record before or at merge; never silently deploy to production.
+2. Local unit tests verify `X-Request-ID` and redacted route names; a real sanitized request-log transcript remains an evidence gap. Keep test-only data and never record secrets.
 3. Open browser locally using only keyboard, then narrow viewport; record observed PASS/FAIL rather than assuming.
 4. Perform a fresh `npm audit` and document advisories/risk acceptance or a reviewed dependency upgrade.
 5. Use `npx wrangler tail` only for read-only operations after checking privacy; don't display or save request payloads, production secrets, private codes or emails.
