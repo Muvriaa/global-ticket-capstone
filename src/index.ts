@@ -1,5 +1,5 @@
 import { isAdmin, hashCancelToken, newCancelToken } from './auth';
-import { logRequest } from './logging';
+import { logRequest, safeRoute } from './logging';
 import { validateEmail, validateSeatCount, validateEventInput } from './validation';
 import { listEvents, getEvent, createEvent } from './services/events';
 import { getPublicConfig } from './services/config';
@@ -80,6 +80,8 @@ async function route(request: Request, env: AppEnv): Promise<Response> {
 export default {
   async fetch(request: Request, env: AppEnv): Promise<Response> {
     const started = Date.now();
+    // Created by the Worker, never copied from a client-provided header.
+    const requestId = crypto.randomUUID();
     const pathname = new URL(request.url).pathname;
     let response: Response;
     try {
@@ -89,11 +91,12 @@ export default {
         response = fail(error.message, 400);
       } else {
         // Never emit raw exceptions or request body data to a customer or log.
-        console.error(JSON.stringify({ kind: 'internal_error', route: pathname, timestamp: new Date().toISOString() }));
+        console.error(JSON.stringify({ kind: 'internal_error', requestId, route: safeRoute(pathname), timestamp: new Date().toISOString() }));
         response = fail('Internal server error', 500);
       }
     }
-    logRequest(request.method, pathname, response.status, Date.now() - started);
+    response.headers.set('X-Request-ID', requestId);
+    logRequest(requestId, request.method, pathname, response.status, Date.now() - started);
     return response;
   },
 } satisfies ExportedHandler<AppEnv>;

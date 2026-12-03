@@ -12,7 +12,7 @@ export async function api(path: string, init: RequestInit = {}) {
   const responseText = await res.text();
   let body: any = null;
   if (responseText) { try { body = JSON.parse(responseText); } catch { body = responseText; } }
-  return { status: res.status, body };
+  return { status: res.status, body, requestId: res.headers.get('X-Request-ID') };
 }
 export const adminHeaders = () => ({ Authorization: `Bearer ${ADMIN_TOKEN}` });
 export async function newTestEvent(capacity = 3): Promise<string> {

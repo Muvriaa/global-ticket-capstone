@@ -3,7 +3,9 @@ import { api, newTestEvent, reservation } from '../helpers/http';
 describe('local security: admin and cancellation credentials', () => {
   it('rejects missing/wrong administrator token', async () => {
     const input = JSON.stringify({ title: 'Private Event', startsAt: '2027-03-01T09:00:00Z', capacity: 1 });
-    expect((await api('/api/admin/events', { method: 'POST', body: input })).status).toBe(401);
+    const unauthorized = await api('/api/admin/events', { method: 'POST', body: input });
+    expect(unauthorized.status).toBe(401);
+    expect(unauthorized.requestId).toMatch(/^[0-9a-f-]{36}$/);
     expect((await api('/api/admin/events', {
       method: 'POST', headers: { Authorization: 'Bearer totally-wrong' }, body: input,
     })).status).toBe(401);
