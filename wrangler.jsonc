@@ -1,5 +1,6 @@
 {
   "name": "global-ticket-capstone",
+  "account_id": "6d08306e3427b7eb6fd4af67d66ca937",
   "main": "src/index.ts",
   "compatibility_date": "2026-11-01",
   "assets": {
@@ -13,13 +14,13 @@
     {
       "binding": "DB",
       "database_name": "ticket-db",
-      "database_id": "00000000000000000000000000000000"
+      "database_id": "761a72b9-d972-40e8-a297-6a7064076b4c"
     }
   ],
   "kv_namespaces": [
     {
       "binding": "APP_KV",
-      "id": "00000000000000000000000000000000"
+      "id": "c27fa95febe44a25a18651fce6dbf167"
     }
   ],
   "observability": {
