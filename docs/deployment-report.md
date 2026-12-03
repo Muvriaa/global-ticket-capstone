@@ -86,7 +86,35 @@ The student executed read-only Wrangler commands **before** any v1.1 remote migr
 
 **Required after release:** Perform only read-only production checks: `SELECT id,event_id,status,seat_count` for the legacy reservation (expect `seat_count=1`), event inventory (expect 4 absent intervening transactions), Worker health/version 1.1.0, deployed assets/API smoke, deployment ID, and reconciliation of inventory. Production reservation and cancellation write tests remain prohibited by the coursework rules.
 
+## Version 1.1 production release — student-confirmed success (2026-12-03)
+
+**Status:** The student authorized updating the live Cloudflare site and D1 to Version 1.1, and subsequently reported `SUCCESS` after each of the two guarded Terminal scripts described below. This is a **student-reported execution outcome**, supported by the scripts' fail-fast conditions and CI; full raw Wrangler deployment logs, the final new deployment version UUID and the exact freshly captured Time Travel bookmark were **not supplied to this report**. They must not be invented.
+
+| Release control | Evidence / reported result |
+|---|---|
+| Release source | `main` commit `7f489080728bc7e07114f0764b14d4feef9476c5`, merge of preflight PR #13 |
+| CI | [Successful CI for exact release source](https://github.com/Muvriaa/global-ticket-capstone/actions/runs/47141122789) |
+| Authorized change | Student explicitly authorized live v1.1 database migration and Worker deployment in chat |
+| Pre-migration backup | Private SQL export stored outside repo under `$HOME/capstone-backups/`; student confirmed 1.8 KB file, permissions `600` |
+| Fresh restore bookmark | Guarded migration script ran `d1 time-travel info`, saved output privately; exact final bookmark value **not provided** |
+| D1 migration | `npm run db:remote` completed according to student terminal `SUCCESS` |
+| Legacy reservation after migration | Guarded SQL assertion `MIGRATION_OK` checked `active`, `seat_count=1`, and event inventory 4 before reporting success |
+| Deployment | `npm run deploy` completed according to student terminal `SUCCESS`; same release SHA; live site uses the existing dedicated Worker URL |
+| Production smoke | `npm run smoke` returned success (six GET routes per `tests/smoke/smoke.test.ts`); not write tests |
+| Production health | Guarded fetch of `GET /api/health` required HTTP success and `version === "1.1.0"` |
+| Read-only legacy-row follow-up | Deploy script queried `id,status,seat_count` for the historical reservation after publication; full SQL output not preserved in chat |
+| New Worker deployment UUID | Wrangler `deployments list` was run, but its output was not provided; **pending capture** |
+| Production write tests | **None.** Per instructor handout, all v1.1 reservation/cancellation mutation tests remain local |
+
+The Version 1.1 database upgrade and Worker/React deployment occurred in **two separate, explicitly authorized guarded steps**. The first script stopped unless the source commit, account, D1 UUID, sole pending migration `0002`, backup existence, legacy `active` status, event inventory (5 total / 4 remaining), bookmark retrieval, and post-migration `seat_count=1` assertion succeeded. The second stopped unless the expected source commit, remote D1 compatibility, `npm ci`, typecheck/build, deployment, production smoke, and health version `1.1.0` succeeded. The student reported `SUCCESS` after each script.
+
+**Safety and recovery:** Keep the historical v1.0 booking active and its cancellation code private. Do not execute an automatic D1 restore or roll back to v1.0 after v1.1 group bookings become possible; the old cancellation logic could restore only one seat. Prefer reviewed quantity-aware forward fixes. Preserve the original backup and bookmark as private evidence. The preflight observations in the previous section are historical and no longer describe the current migration state.
+
+**Follow-up evidence gaps:** Record the current Worker deployment version UUID, the exact bookmark file value (bookmark only, no SQL content), and optionally a redacted non-sensitive raw CI/smoke transcript. A fresh read-only inventory reconciliation using `seat_count` is advisable before final portfolio handoff. No extra production reservation write is required.
+
 ## Outstanding release evidence / controls
+> **Update after v1.1 publication:** The preflight notes and the "Next steps" section below originally described work pending before the 2026-12-03 upgrade. The **Version 1.1 production release** section above supersedes those prospective statuses. Where an item remains open, it is a documentation/evidence follow-up, not proof the release failed.
+
 
 - **Historical v1.0 reservation:** Created and verified via the production API on 2026-12-03. The dedicated event started with capacity 5, and the one-seat reservation left 4 seats. IDs and observation appear below; the private cancellation code is not included. Post-migration compatibility has **not** yet been tested.
 - **Current deployed version ID:** Confirmed pre-v1.1 as `daaa3397-ff90-4398-9971-d9be744c7c52` (2026-12-03 secret-change version). Record the new version after the approved v1.1 release.
