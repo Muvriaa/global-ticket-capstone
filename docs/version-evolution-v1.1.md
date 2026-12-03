@@ -1,9 +1,83 @@
-# v1.1 evolution notes (template)
+# Version 1.1 Change Impact Analysis — Session 2, Step 3
 
-- Frozen v1.0 SHA / browser evidence:
-- Approved CHG-001 / reviewer / date:
-- Feature branch and PR:
-- Migration 0002 local backward-compatibility query evidence:
-- React quantity input change and UI test evidence:
-- Atomic D1 changes and old-row preservation:
-- Failure/rollback risks and actual decision:
+**DRAFT CHANGE IMPACT ANALYSIS — AWAITING STUDENT SIGNOFF; independent review not claimed.**
+
+Draft-save authorization: Telegram message 301, November 30, 2026, 23:33 Asia/Ulaanbaatar. This authorizes this document only, not CHG-001/specification ratification, implementation, migration, release, or settings changes.
+
+Repository: global-ticket-capstone. Draft branch: docs/chg001-proposal. Current production application remains the v1.0 one-seat baseline. **Update 2026-12-03:** the `v1.0.0` tag (`6d31964`) was deployed and smoke-tested; the one-seat historical reservation and actual deployment details are recorded in `docs/deployment-report.md`. CHG-001 and the v1.1 proposal remain under student review; none of the v1.1 tests or migration steps have been executed. The student reports the instructor waived further approval; no independent reviewer is recorded.
+
+## 1. Sources and interpretation
+
+- [CHG-001](change-request-CHG-001.md): requested group booking, still draft.
+- [Specification 002](../specs/002-group-reservation/spec.md): proposed FR-01–10, AC-01–14, DEC-01–04, and GATE-01–03. All AC references below refer to this specification.
+- [Project instructions](../AGENTS.md), [README](../README.md), and [ticket-sdd skill](../skills/ticket-sdd/SKILL.md).
+- [Professor course handout](../references/20261123_SE_Capstone_Full_Stack_React_TypeScript_v5.md), Session 2 Steps 0–5, especially Step 3; [Lab 2](labs/Lab2-v11-change.md).
+- [Inactive upgrade guidance](../instructor/v1.1-reference/UPGRADE.md) and its inactive migration reference are instructional, not approval to copy or run them.
+- Ratified constitution 1.0.0 is recorded at commit 83e71bf on docs/constitution-v1; this draft branch still contains the starter text. Reconcile governing reviewed documentation before later implementation. Constitution ratification does not approve this feature.
+
+Source inspection establishes current implementation, not passing runtime verification. The table describes **future proposed changes and verification plans**, not completed work. Earlier packaging notes do not capture the subsequently verified v1.0 production baseline. Refer to the dated deployment report for that baseline; no v1.1 implementation or test outcome is claimed.
+
+## 2. Cross-cutting contract and compatibility decisions
+
+- API quantity remains mandatory: seatCount must be a JSON numeric integer from 1 through 5. Missing or invalid values/types return **HTTP 400**, without coercion or a default. Existing one-seat clients sending seatCount 1 remain compatible.
+- Separately, the proposed database seat_count has **DEFAULT 1** for legacy v1.0 rows, including cancelled rows. This schema default does not make the API field optional. It is a requirement only; no migration is created or activated by this analysis.
+- A successful reservation returns 201 and atomically stores/decrements the entire quantity. Unknown event returns 404; insufficient inventory returns 409 with no partial writes. Preserve existing response envelopes and validation ordering.
+- Cancellation uses the stored count, restores the full quantity exactly once, and returns 200; unknown/wrong/reused cancellation credentials retain 404. Malformed request envelopes retain 400. Preserve hash-only code storage and existing authentication.
+- Keep D1 authoritative, prepared SQL, conditional mutations, and atomic D1 batch operations. No SQL BEGIN/COMMIT inside the Worker; concurrent requests must not oversell.
+- Search, admin behavior, and KV behavior remain unchanged. Browser quantity defaults to one, but browser state is not inventory authority.
+
+These decisions are proposed in Specification 002 and still require formal approval.
+
+## 3. Impact analysis
+
+| Component | What changes (proposed future work) | Why | Verification plan and actual AC references | Risks / compatibility |
+|---|---|---|---|---|
+| 1. Requirements and acceptance criteria | Review CHG-001 and Specification 002; approve DEC-01–04 and trace FRs to tasks/tests in docs/traceability-matrix.md. Generate plan/tasks only at the authorized later stage. | Make the 1–5-seat change explicit, measurable, and reviewable. | Human review of AC-01 through AC-14 and GATE-01–03; check coverage, contract consistency, and approval references. This is document review, not a test PASS. | Draft-save permission is not feature approval; unresolved v1.0 baseline and course sequencing block implementation. |
+| 2. React and TypeScript frontend | Extend client/App.tsx quantity from the current one-seat limit to 1–5, default 1; align client/api.ts typed request/receipt and errors. Preserve client/search.ts and client/main.tsx behavior; adjust public/styles.css only if accessibility needs it. Build public/assets/app.js, never edit it manually. | Customers need usable group selection, accurate confirmation, and accessible failure feedback. | AC-10 UI scenarios; AC-11 real local keyboard/browser journey; AC-12 search/KV/safe rendering; AC-13 no secret persistence. Later npm run test:ui, typecheck, and build. | No success before 201; retain receipt if refresh fails; no automatic reservation replay after network uncertainty; avoid coercion, stale inventory assumptions, inaccessible controls, or secret screenshots. |
+| 3. Worker API and input validation | Update src/validation.ts from exactly 1 to numeric integers 1–5; pass validated quantity through src/index.ts and src/types.ts without changing routes or receipt/error shapes. Review client/api.ts alignment. | Browser validation is bypassable; server contract must enforce the same bounds. | AC-01 accepted values; AC-02 missing/type/range rejection; AC-03 404/409 boundaries; AC-06 old client; AC-12 unchanged admin; AC-13 security. Unit and real local HTTP tests. | Missing/invalid seatCount must return 400, not default 1. Keep existing event/email/content-type checks, validation-before-lookup ordering, 405/500 handling, and admin authorization. |
+| 4. Reservation and cancellation logic | Evolve src/services/reservations.ts and its src/index.ts call sites to decrement/store requested quantity in one conditional atomic D1 batch and cancel using stored count with a single active-to-cancelled transition. | Prevent partial bookings, overselling, lost inventory, and double restoration. | AC-01 full decrement/restoration; AC-03 insufficient stock; AC-04 real local D1 fault rollback; AC-05 code/reuse; AC-07 competing reservations; AC-08 duplicate cancellation; AC-09 mixed race. | Preserve prepared statements and atomicity; no read-then-write stock decision outside the atomic mutation; no SQL BEGIN/COMMIT; no trust in client cancellation quantity. A 500 must not hide partial committed business state. |
+| 5. D1 schema and legacy data | Plan an additive seat_count field with DEFAULT 1, non-null integer 1–5 constraints. Review instructor/v1.1-reference/0002_seat_count_v11.sql without activating it; leave migrations/0001_initial_v1.sql frozen. | Existing v1 reservations have no quantity column and must retain effective one-seat behavior. | AC-06 pre-migration active/cancelled fixtures and unchanged IDs/hashes/status/timestamps/inventory; AC-13 stored-type/range/default verification; AC-14 recovery data preservation. Later authorized local migration rehearsal. | SQL INTEGER affinity and a range check alone must not be assumed to prove integer enforcement; verify AC-13. Preserve cancelled status and old codes. Migration must not restore inventory. No schema default at the API layer. |
+| 6. Unit, UI, integration, regression, concurrency, and security tests | Extend tests/unit/validation.test.ts, tests/ui/App.test.tsx, tests/integration/api.test.ts, tests/integration/concurrency.test.ts, tests/regression/v1-compat.test.ts, and tests/security/auth.test.ts; plan isolated migration/failure/recovery fixtures and manual browser evidence. Preserve tests/helpers/http.ts local safety boundary. | One-seat tests alone cannot establish group inventory, atomicity, compatibility, accessibility, or recovery. | AC-01–14: use npm run test:unit, test:ui, test:integration, test:regression, test:concurrency, and test:security; AC-11 manual browser; AC-04/06/13/14 require planned local D1 evidence beyond mocks. | These are planned extensions, not claims existing tests cover all ACs. Synthetic fixtures only; no production mutation tests; avoid flaky winner assumptions or fabricated PASS. |
+| 7. GitHub Actions CI | Review .github/workflows/ci-deploy.yml so the exact candidate runs typecheck across Worker/client/tests, build, and all six applicable test suites against ephemeral local D1/KV. Retain locked dependency/release requirements in package.json/package-lock.json workflow usage. | Prevent merging a quantity change without reproducible, revision-specific checks. | AC-01–14 mapped to automated/manual evidence; GATE-02 requires actual candidate run evidence, independent review, and documented manual/fault/recovery checks that CI alone does not establish. | A workflow file is not proof of green CI or enforced protection. CI must have no production credentials; inspect diagnostics for private data. Required branch protections when available, otherwise documented human enforcement. |
+| 8. Production deployment and rollback | Later complete docs/deployment-report.md and docs/rollback-plan.md with release commit, owner, schema/Worker/assets ordering, protected production approval, D1 bookmark, and quantity-aware recovery. Preserve group data. | Schema and code evolve together; code rollback can corrupt cancellation semantics or a database restore can erase later transactions. | AC-06 legacy compatibility, AC-14 local recovery rehearsal, GATE-03 explicit release approval and actual read-only smoke. Later npm run smoke against the approved HTTPS URL only. | Never deploy naive v1.0 cancellation restoring 1 over group rows. Preserve/reconcile post-bookmark reservations and cancellations before restore; avoid lost orders or reactivated cancellations. Remote changes require separate approval. |
+| 9. Observability and logging | Review src/logging.ts and src/index.ts error handling; retain structured timestamp/method/route/status/duration and safe error outcomes. Plan any necessary quantity-operation diagnostic additions only under the later approved implementation scope. | Investigate conflicts, atomic failures, and cancellation races without disclosing private data. | AC-04 failure scenarios, AC-05/08 cancellation outcomes, AC-13 privacy inspection; inspect redacted local runtime and CI failure diagnostics and link to tested revision. No separate logging test is claimed to exist. | Current routes can contain user-supplied identifiers: inspect and redact before sharing; do not assume a log is safe because its artifact is labelled sanitized. Never log bodies, auth headers, emails, or raw codes. |
+| 10. Wiki and documentation | Later synchronize docs/test-plan.md, docs/traceability-matrix.md, docs/browser-test-report.md, docs/security-review.md, docs/release-notes-v1.1.md, docs/ai-prompt-log.md, and wiki/version-evolution.md with reviewed decisions and genuine evidence; keep this analysis current. | Maintain provenance and distinguish intended, implemented, tested locally, and deployed states. | AC-01–14 evidence links and GATE-01–03 review records; human check that every assertion names revision/environment/status. Preserve template evidence needs in section 6 below. | Wiki cannot override specs; do not convert proposal text into PASS claims or expose credentials. All listed changes remain future scope, not edits authorized by this document. |
+
+## 4. Verification plan and numerical anchors
+
+No application tests, builds, installations, or migrations were run for this analysis. Verification is planned under later approvals, using existing package.json scripts and real local Worker/D1 fixtures:
+
+- **AC-01–03:** each quantity 1–5 against a fresh capacity-10 event; inventory becomes 10 minus quantity and restores to 10. Missing/invalid values return 400 without writes. Remaining 2/request 3 returns 409 unchanged; remaining 3/request 3 returns 201 and zero remaining.
+- **AC-04–06:** induce controlled local reservation/cancellation batch failures and verify both sides roll back; validate wrong/reused codes; migrate actual v1 fixtures and prove DEFAULT 1 without inventory/status alteration.
+- **AC-07:** 20 fresh rounds each: capacity 5/two requests of 3 gives one 201, one 409, remaining 2; capacity 10/ten requests of 2 gives five 201, five 409, remaining 0; capacity 1/two requests of 1 gives one 201, one 409, remaining 0.
+- **AC-08:** reserve 4 from capacity 10, then ten simultaneous cancellations: one 200, nine 404, final inventory 10; 20 fresh rounds.
+- **AC-09:** capacity 5 with an active quantity-3 reservation and remaining 2; race its cancellation against a new quantity-3 request. Only both succeeding with remaining 2, or reservation 409/cancellation 200 with remaining 5, are valid; 20 rounds. Verify conservation and active-row totals.
+- **AC-10–12:** controlled UI input/pending/errors, actual keyboard journey 10 → 7 → 10, unchanged search/admin/KV and safe text rendering.
+- **AC-13–14:** stored integer/default constraints, privacy/security evidence, and recovery with an active four-seat reservation plus cancelled legacy row; full restoration exactly once, no lost or revived reservation.
+
+All mutation testing stays local, including fault injection, concurrency, migration rehearsals, and recovery tests. Production verification is GET-only smoke for page/assets, health, events, and public config. The one-time historical v1.0 baseline reservation was created and recorded on 2026-12-03; it is not permission for any further production write tests.
+
+Record expected versus actual values, command/procedure, fixture details, tested SHA, environment/tool/browser versions, status (passed/failed/blocked/not run), redacted evidence, and reviewer. Do not substitute mock UI evidence for D1 correctness.
+
+## 5. Dependencies, gates, and release safety
+
+1. **GATE-01:** the v1.0 production release prerequisite is now evidenced in the deployment report; obtain student signoff on CHG-001/specification/DEC-01–04 and document the instructor's reported approval waiver and impact-analysis review. Create the authorized feature branch before source/migration changes and before generating the subsequent plan/tasks; review and approve those documents. No branch change is performed by this draft save.
+2. **GATE-02:** exact-revision CI and risk-appropriate local/browser evidence, independent human approval by an instructor or assigned reviewer as required by the course, and resolved findings. Verify branch protection where available; otherwise document the limitation and human enforcement. AI review cannot substitute for human approval.
+3. **GATE-03:** explicit release approval naming commit, scope, responsible owner, protected environment, ordered migration/compatible Worker/assets, lockfile/build evidence, D1 Time Travel bookmark, and rehearsed recovery. Green CI/merge is not release authorization.
+4. **Recovery:** distinguish expanded schema with no group rows from a database containing group reservations. With group data, use an approved quantity-aware corrective/compatible release, never unchanged v1.0 restoration of one seat. If writes must pause, use approved containment rather than destructive improvisation. Preserve and reconcile all post-bookmark reservations and cancellations before any restore; a bookmark alone does not guarantee safe recovery. Remote rollback/restore/reconciliation require explicit authorization. Rehearse locally, then use read-only production smoke after approved recovery.
+
+## 6. Evidence and decision record — pending
+
+The original template's useful evidence requirements are retained here; no identifiers, approvals, or results are invented:
+
+- Frozen/verified v1.0 SHA/tag, browser evidence, deployed version and production baseline: **RECORDED** in `docs/deployment-report.md` (`v1.0.0` → `6d31964`; initial Worker version `a7a8da8f-581c-443a-a345-dd1e65cb8584`; deployed version after secret update to be rechecked).
+- Formal CHG-001/specification approval, reviewer, date, and decision references: **PENDING**.
+- Impact-analysis formal review: **PENDING**; message 301 authorizes this draft save only.
+- Implementation feature branch and PR: **not created by this task; PENDING**.
+- Proposed migration local backward-compatibility evidence: **NOT RUN**; no migration created or activated.
+- React quantity changes, UI and actual browser evidence: **NOT IMPLEMENTED/NOT RUN for v1.1**.
+- Quantity-aware atomic D1 changes and old-row preservation evidence: **NOT IMPLEMENTED/NOT RUN for v1.1**.
+- Failure/recovery rehearsal, risks, responsible owner, and actual human decision: **PENDING**.
+- Release/remote operations: **NOT AUTHORIZED by this document**.
+
+This save changes documentation only. It leaves application v1.0, all source/tests/migrations, CI/settings, CHG-001, Specification 002, and other documentation untouched.
