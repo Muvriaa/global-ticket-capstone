@@ -19,7 +19,7 @@
 | Sensitive log data | Pre-Lab-5 `src/logging.ts` logged raw path and could include untrusted route identifiers. New branch normalizes URLs, adds server-generated `X-Request-ID`, and logs no bodies/headers. Unit tests verify redaction and `409` vs `500` classification. | **CI verified; local browser retest student-confirmed.** Actual sanitized runtime log lines not provided; production deployment requires separate approval |
 | Environment separation | CI writes a disposable `.dev.vars` and runs against localhost; `tests/helpers/http.ts` rejects non-local HTTP writes. | Configuration/source inspection; Cloudflare production credential comparison not independently proved |
 | Accessibility | React fields have labels, status with `aria-live`, focus styles in CSS; browser test included three-seat booking. | Manual keyboard navigation and narrow-screen testing **not yet evidenced** |
-| Dependency risk | Earlier `npm audit --omit=dev` had zero production advisories; full dependency tree showed six advisories (1 moderate, 3 high, 2 critical) in prior release report. | Requires a fresh audit and risk decision; no uncontrolled `npm audit fix --force` |
+| Dependency risk | **2026-12-04 student-supplied fresh audit:** `npm audit --omit=dev` found **0** production dependency vulnerabilities; full `npm audit` reported **6** dev-tool package entries (1 moderate, 3 high, 2 critical) in Vitest/Tinypool/MiniFlare/Wrangler/ws. See [detailed audit](dependency-audit-2026-12-04.md). | Remaining dev-tool risks are open; intentional compatible updates and reviewed risk decision required, **not** `npm audit fix --force` |
 
 ## Explicit threat model and residual risks
 
@@ -36,5 +36,5 @@
 1. CI on branch passed, and student confirmed the local browser still works. Preserve the required human code-review record before or at merge; never silently deploy to production.
 2. Local unit tests verify `X-Request-ID` and redacted route names; a real sanitized request-log transcript remains an evidence gap. Keep test-only data and never record secrets.
 3. Open browser locally using only keyboard, then narrow viewport; record observed PASS/FAIL rather than assuming.
-4. Perform a fresh `npm audit` and document advisories/risk acceptance or a reviewed dependency upgrade.
+4. **Audit completed 2026-12-04:** zero production dependency findings, six dev-tool entries. See [audit report and proposed mitigations](dependency-audit-2026-12-04.md). A tested dependency-update branch and explicit residual-risk decision are still required.
 5. Use `npx wrangler tail` only for read-only operations after checking privacy; don't display or save request payloads, production secrets, private codes or emails.
