@@ -63,11 +63,34 @@ This is the **single authorized production test reservation** created for future
 
 The script used a dedicated synthetic testing address and stored the private reservation record under the student's local `~/.config/global-ticket-capstone/` directory; neither the address nor the cancellation code is included in this report. The ID and inventory observations above come from student-supplied terminal output. A separate remote D1 SELECT proving reservation-row persistence and the later `seat_count = 1` historical compatibility assertion remain to be captured. **Do not cancel, reseed, or recreate this baseline record.**
 
+## Version 1.1 production preflight — read-only checks (2026-12-03)
+
+The student executed read-only Wrangler commands **before** any v1.1 remote migration or deployment. These observations do not claim that the v1.1 release has gone live.
+
+| Control | Observed result |
+|---|---|
+| Local `main` merge commit | `65dabf22c573d7c51a5b272b7cb6aa0ee4199717` (PR #12) |
+| CI on merge commit | [Success](https://github.com/Muvriaa/global-ticket-capstone/actions/runs/47138772179) |
+| Cloudflare Wrangler profile | `ticket-capstone`, account `6d08306e3427b7eb6fd4af67d66ca937` |
+| D1 remote identity | `ticket-db`, UUID `761a72b9-d972-40e8-a297-6a7064076b4c` |
+| Migrations pending | Exactly `0002_seat_count_v11.sql` |
+| Legacy reservation row | `res-29a63ffd-4c51-46c4-9c60-41ab075772cd` is `active`, event `evt-4aa2216c-5d03-48a4-b951-d987c42be499` |
+| Legacy event inventory | `capacity = 5`, `remaining_seats = 4` |
+| Latest observed D1 Time Travel bookmark | `0000000c-00000000-00005136-ab94d23852541c862d117bc2fbb7af41` |
+| Current deployed Worker version | `daaa3397-ff90-4398-9971-d9be744c7c52` (100%, secret change 2026-12-03 14:52:39Z) |
+| First uploaded v1.0 Worker version | `a7a8da8f-581c-443a-a345-dd1e65cb8584` |
+
+**Private backup result (2026-12-03 23:33 Asia/Ulaanbaatar):** Student ran `npx wrangler d1 export ticket-db --remote` against the expected D1 UUID and supplied terminal confirmation of successful download. The shell's `test -s` and permissions steps succeeded; the private local file is approximately 1.8 KB and has `-rw-------` permissions. The backup is stored under the student's private `$HOME/capstone-backups/` directory **outside Git**, and its SQL contents and temporary signed download URL are intentionally not recorded. No restoration rehearsal or cryptographic integrity verification has been claimed.
+
+**Safeguards:** `0002` remains pending. No v1.1 production migration/deploy has been executed or verified as of this preflight. The saved bookmark is a restore reference **not a command to execute**; recheck and record a fresh bookmark immediately before the actual migration. A full pre-migration export, if created, contains reservation/customer data and must be stored privately outside Git. The student's `worker-configuration.d.ts` was locally marked modified during verification; it was not intentionally added to this documentation PR.
+
+**Required after release:** Perform only read-only production checks: `SELECT id,event_id,status,seat_count` for the legacy reservation (expect `seat_count=1`), event inventory (expect 4 absent intervening transactions), Worker health/version 1.1.0, deployed assets/API smoke, deployment ID, and reconciliation of inventory. Production reservation and cancellation write tests remain prohibited by the coursework rules.
+
 ## Outstanding release evidence / controls
 
 - **Historical v1.0 reservation:** Created and verified via the production API on 2026-12-03. The dedicated event started with capacity 5, and the one-seat reservation left 4 seats. IDs and observation appear below; the private cancellation code is not included. Post-migration compatibility has **not** yet been tested.
-- **Current deployed version ID:** Recheck after the production secret update; the initial version ID above may no longer be the active version.
-- **Time Travel:** Immediately before the future v1.1 migration, record a fresh read-only D1 bookmark and evaluate rollback/data compatibility. Never imply a database restore is risk-free.
+- **Current deployed version ID:** Confirmed pre-v1.1 as `daaa3397-ff90-4398-9971-d9be744c7c52` (2026-12-03 secret-change version). Record the new version after the approved v1.1 release.
+- **Time Travel:** Read-only preflight bookmark captured above; recheck immediately before the future v1.1 migration and evaluate rollback/data compatibility. Never imply a database restore is risk-free.
 - **Review/approval:** The student reports the professor said no additional approvals are needed. No independent human reviewer has been recorded; requirements/spec documents that say approval pending have not been silently marked approved.
 - **Dependency advisories:** `npm audit --omit=dev` reported zero production dependency vulnerabilities. Full `npm ci` audit reported six advisories (1 moderate, 3 high, 2 critical), which still require a documented risk decision. Avoid `npm audit fix --force` without review.
 - **Production mutation discipline:** Apart from the authorized initial schema and seed setup already performed, subsequent routine production checks are read-only. The dedicated baseline test reservation is the specific historical-data exception described in Lab 2 Step 0. All regular reservation and cancellation testing remains local.
@@ -75,7 +98,8 @@ The script used a dedicated synthetic testing address and stored the private res
 
 ## Next steps
 
-1. Preserve the historical v1.0 reservation and capture a sanitized read-only D1 reservation-row SELECT plus the current Worker deployment version ID.
-2. Finalize CHG-001 and the v1.1 specification before implementing the 1–5 seat upgrade.
-3. Apply the backward-compatible `0002` migration **only** after capturing the pre-migration D1 bookmark and reviewing the migration/release plan.
-4. After migration, verify the historical reservation still has `seat_count = 1` and the dedicated event's expected remaining inventory.
+1. Preserve the historical v1.0 reservation; keep its private cancellation code outside Git. The read-only D1 baseline and current deployed Worker version are now recorded above.
+2. Capture a fresh D1 Time Travel bookmark immediately before migration, make a private data backup, and review the recovery/roll-forward plan.
+3. Obtain explicit release authorization for the proposed production migration/deploy even if instructor signoff requirements were waived.
+4. Apply only the backward-compatible `0002` migration and deploy the exact tested v1.1 release with controlled steps. Stop immediately on failure rather than running a naive v1.0 Worker rollback.
+5. Run production **read-only** checks: legacy `seat_count = 1`, event inventory, API health and assets, smoke tests, and current Worker deployment version.
