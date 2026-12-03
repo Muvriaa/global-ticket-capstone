@@ -26,7 +26,8 @@
     "kv:seed:local": "wrangler kv bulk put seeds/kv-seed.json --binding=APP_KV --local",
     "kv:seed:remote": "wrangler kv bulk put seeds/kv-seed.json --binding=APP_KV --remote",
     "seed:local": "npm run db:seed:local && npm run kv:seed:local",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run build && wrangler deploy",
+    "test:migration": "bash scripts/check-v11-legacy-migration.sh"
   },
   "dependencies": {
     "react": "^19.2.0",
