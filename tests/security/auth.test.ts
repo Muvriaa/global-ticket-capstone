@@ -21,4 +21,21 @@ describe('local security: admin and cancellation credentials', () => {
     expect((await api(path, good)).status).toBe(404);
     expect((await api(`/api/events/${id}`)).body.remainingSeats).toBe(1);
   });
+  it('rejects wrong and reused codes for group reservations without restoring twice', async () => {
+    const id = await newTestEvent(8);
+    const booked = await api('/api/reservations', reservation(id, 4));
+    expect(booked.status).toBe(201);
+    expect((await api(`/api/events/${id}`)).body.remainingSeats).toBe(4);
+    const endpoint = `/api/reservations/${booked.body.reservationId}/cancel`;
+    const wrong = await api(endpoint, {
+      method: 'POST', body: JSON.stringify({ cancelToken: '0'.repeat(32) }),
+    });
+    expect(wrong.status).toBe(404);
+    expect((await api(`/api/events/${id}`)).body.remainingSeats).toBe(4);
+    const req = { method: 'POST', body: JSON.stringify({ cancelToken: booked.body.cancelToken }) };
+    expect((await api(endpoint, req)).status).toBe(200);
+    expect((await api(endpoint, req)).status).toBe(404);
+    expect((await api(`/api/events/${id}`)).body.remainingSeats).toBe(8);
+  });
+
 });
