@@ -1,5 +1,8 @@
 # Version 1.1 Change Impact Analysis — Session 2, Step 3
 
+> **Release-status update (2026-12-03): Version 1.1 is LIVE according to the student's two successful guarded production scripts.** The draft impact analysis below is retained as the **historical pre-implementation plan**, not the current status. CHG-001 led to implemented and CI-tested quantity-aware React/Worker behavior on `main` release source `7f489080728bc7e07114f0764b14d4feef9476c5`. The local Safari 3-seat reservation/cancellation passed by student report. The additive D1 migration and Worker deployment were completed by student report; the post-migration guarded assertion checked historical `seat_count=1` and inventory 4, and production smoke/health `1.1.0` checks passed. See [release notes](release-notes-v1.1.md) and [deployment report](deployment-report.md). Original draft-approval warnings in this archival text describe an earlier stage; they must not be read as a claim the v1.1 release remains pending. No independent reviewer was claimed.
+
+
 **DRAFT CHANGE IMPACT ANALYSIS — AWAITING STUDENT SIGNOFF; independent review not claimed.**
 
 Draft-save authorization: Telegram message 301, November 30, 2026, 23:33 Asia/Ulaanbaatar. This authorizes this document only, not CHG-001/specification ratification, implementation, migration, release, or settings changes.
