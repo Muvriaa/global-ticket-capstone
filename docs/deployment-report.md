@@ -110,6 +110,8 @@ The Version 1.1 database upgrade and Worker/React deployment occurred in **two s
 
 **Safety and recovery:** Keep the historical v1.0 booking active and its cancellation code private. Do not execute an automatic D1 restore or roll back to v1.0 after v1.1 group bookings become possible; the old cancellation logic could restore only one seat. Prefer reviewed quantity-aware forward fixes. Preserve the original backup and bookmark as private evidence. The preflight observations in the previous section are historical and no longer describe the current migration state.
 
+**Release tag verified (2026-12-04):** Annotated tag [`v1.1.0`](https://github.com/Muvriaa/global-ticket-capstone/releases/tag/v1.1.0) exists in GitHub, with tag object `4c666fff699dde2f41e544b91b63e26753a81bd6` pointing to the actual released source commit `7f489080728bc7e07114f0764b14d4feef9476c5`. This is intentionally older than post-release documentation and Lab 5 source commits on `main`; those newer commits do not alter the recorded release identity.
+
 **Follow-up evidence gaps:** The new Worker version UUID is now recorded above. Capture the exact bookmark file value (bookmark only, no SQL content), and optionally a redacted non-sensitive raw CI/smoke transcript. A fresh read-only inventory reconciliation using `seat_count` is advisable before final portfolio handoff. No extra production reservation write is required.
 
 ## Outstanding release evidence / controls
