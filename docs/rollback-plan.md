@@ -1,6 +1,6 @@
 # Version 1.1 release, rollback and data-preservation plan (2026-12-03)
 
-> **Pre-release draft, not execution evidence or an approval to mutate production.** Live Worker still runs v1.0. The latest verified release candidate in `main` is `65dabf22c573d7c51a5b272b7cb6aa0ee4199717` (PR #12). CI on this commit passed; the local Safari three-seat reserve/cancel journey was reported as passing.
+> **Current release status (2026-12-04):** Version 1.1 was released on 2026-12-03 and tagged [`v1.1.0`](https://github.com/Muvriaa/global-ticket-capstone/releases/tag/v1.1.0) at commit `7f489080728bc7e07114f0764b14d4feef9476c5`; Cloudflare Worker version `dec607d6-cdbf-4d35-9485-fcbe66cb91b2` was confirmed serving 100% traffic in the student's Wrangler output. Sections 1–3 below preserve the **historical pre-release recovery checklist**, not current v1.0 deployment state. This document is a plan, **not authority to restore or mutate production**. Do not roll back to the v1.0 Worker after group bookings exist.
 
 ## 1. Production and historical data to protect
 
