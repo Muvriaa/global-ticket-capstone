@@ -3,6 +3,7 @@
 **Release date:** 2026-12-03 (Asia/Ulaanbaatar)
 **Status:** **LIVE — student-confirmed guarded deployment success**, with a separately supplied Wrangler deployment listing confirming the new Worker version. Full remote build/migration logs were not pasted in full.
 **Repository release source:** `7f489080728bc7e07114f0764b14d4feef9476c5` (`main`, after PR #13)
+**Verified annotated release tag:** [`v1.1.0`](https://github.com/Muvriaa/global-ticket-capstone/releases/tag/v1.1.0) → commit `7f489080728bc7e07114f0764b14d4feef9476c5` (tag object `4c666fff699dde2f41e544b91b63e26753a81bd6`; GitHub verified 2026-12-04)
 **Production URL:** https://global-ticket-capstone.miu-ticket-capstone-2024059.workers.dev
 **CI evidence:** https://github.com/Muvriaa/global-ticket-capstone/actions/runs/47141122789
 **New Cloudflare Worker version:** `dec607d6-cdbf-4d35-9485-fcbe66cb91b2` (100% traffic according to student's Wrangler output)

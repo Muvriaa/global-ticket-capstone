@@ -14,4 +14,4 @@
 - Remote D1 additive schema migration `0002`, existing-row `seat_count=1` assertion, six-route read-only production smoke, and API `1.1.0` health check succeeded according to the student's guarded scripts.
 - Deployed Cloudflare Worker version: `dec607d6-cdbf-4d35-9485-fcbe66cb91b2` (100% traffic in Wrangler listing at 2026-12-03 15:43:45 UTC).
 - [Release notes](../docs/release-notes-v1.1.md), [deployment report](../docs/deployment-report.md) and [rollback plan](../docs/rollback-plan.md).
-- The `v1.1.0` annotated Git tag remains **to be verified/created**; do not assume the tag exists. Later Lab 5 local logging/security changes are **not** part of the already deployed Worker unless separately reviewed and released.
+- **Verified annotated Git release tag [`v1.1.0`](https://github.com/Muvriaa/global-ticket-capstone/releases/tag/v1.1.0)** points to published release source commit `7f489080728bc7e07114f0764b14d4feef9476c5`. GitHub tag object: `4c666fff699dde2f41e544b91b63e26753a81bd6`, tagger timestamp 2026-12-03 16:13:53 UTC. Later Lab 5 code merged into `main` but is **not** part of the already deployed Worker unless separately reviewed and released.
