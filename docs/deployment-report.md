@@ -47,9 +47,25 @@ Tests      6 passed (6)
 
 This smoke suite performs only GET requests; it does **not** prove production reservation writes. The change was committed as `bc532ed` and merged in [PR #10](https://github.com/Muvriaa/global-ticket-capstone/pull/10). [CI on merge commit](https://github.com/Muvriaa/global-ticket-capstone/actions/runs/47134101320) completed successfully. Actual local smoke output was supplied in the chat; a sanitized, committed terminal evidence file is still to be added.
 
+## Historical v1.0 one-seat compatibility baseline (2026-12-03)
+
+This is the **single authorized production test reservation** created for future verification of v1.1's historical-data migration. The student reported these actual production API results after executing the baseline script:
+
+| Observation | Value |
+|---|---|
+| Dedicated test event ID | `evt-4aa2216c-5d03-48a4-b951-d987c42be499` |
+| Historical reservation ID | `res-29a63ffd-4c51-46c4-9c60-41ab075772cd` |
+| Reservation quantity | 1 seat (v1.0) |
+| Initial dedicated event capacity | 5 seats |
+| `GET /api/events/:id` remaining inventory after booking | **4 seats** |
+| Cancellation code | **Private, saved locally outside Git — not printed in evidence** |
+| Status | Booked; intentionally **not cancelled** before the v1.1 migration |
+
+The script used a dedicated synthetic testing address and stored the private reservation record under the student's local `~/.config/global-ticket-capstone/` directory; neither the address nor the cancellation code is included in this report. The ID and inventory observations above come from student-supplied terminal output. A separate remote D1 SELECT proving reservation-row persistence and the later `seat_count = 1` historical compatibility assertion remain to be captured. **Do not cancel, reseed, or recreate this baseline record.**
+
 ## Outstanding release evidence / controls
 
-- **Historical v1.0 reservation:** Not yet created/verified. Per Lab 2 Step 0, create one dedicated production test event and exactly one one-seat baseline reservation, use a nonpersonal test email, and keep the cancellation token private. Only commit the non-sensitive event ID, reservation ID, and seat count once independently verified.
+- **Historical v1.0 reservation:** Created and verified via the production API on 2026-12-03. The dedicated event started with capacity 5, and the one-seat reservation left 4 seats. IDs and observation appear below; the private cancellation code is not included. Post-migration compatibility has **not** yet been tested.
 - **Current deployed version ID:** Recheck after the production secret update; the initial version ID above may no longer be the active version.
 - **Time Travel:** Immediately before the future v1.1 migration, record a fresh read-only D1 bookmark and evaluate rollback/data compatibility. Never imply a database restore is risk-free.
 - **Review/approval:** The student reports the professor said no additional approvals are needed. No independent human reviewer has been recorded; requirements/spec documents that say approval pending have not been silently marked approved.
@@ -59,7 +75,7 @@ This smoke suite performs only GET requests; it does **not** prove production re
 
 ## Next steps
 
-1. Create and verify the dedicated v1.0 historical event/reservation while protecting the cancellation code.
-2. Save a sanitized read-only D1 record and a fresh deployment version ID.
-3. Finalize CHG-001 and the v1.1 specification before implementing the 1–5 seat upgrade.
-4. Apply the backward-compatible `0002` migration **only** after capturing the pre-migration D1 bookmark and reviewing the migration/release plan.
+1. Preserve the historical v1.0 reservation and capture a sanitized read-only D1 reservation-row SELECT plus the current Worker deployment version ID.
+2. Finalize CHG-001 and the v1.1 specification before implementing the 1–5 seat upgrade.
+3. Apply the backward-compatible `0002` migration **only** after capturing the pre-migration D1 bookmark and reviewing the migration/release plan.
+4. After migration, verify the historical reservation still has `seat_count = 1` and the dedicated event's expected remaining inventory.
