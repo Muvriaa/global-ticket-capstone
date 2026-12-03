@@ -121,3 +121,14 @@ Browser observations were reported by the student.
 HTTP status codes were not independently captured in this session.
 The two listed screenshots do not by themselves establish the complete reservation sequence.
 No production deployment was tested.
+
+## December 3, 2026 — Version 1.1 local Safari group-booking journey
+
+- **Environment:** Local Cloudflare Worker `wrangler dev --port 8787`, Safari, dedicated local D1 and KV; **not production**.
+- **Source:** Student-reported interactive browser outcome and Terminal startup output, on the `feature/v1.1-group-reservation` code stream. Exact local HEAD SHA at the browser test was not captured.
+- **Build/runtime:** `npm run dev` built `public/assets/app.js`; the local Worker logged successful GET requests for `/`, `/assets/app.js`, `/api/events`, and `/api/config`.
+- **Observed user journey:** Student confirmed the three-seat reservation **worked**, and the cancellation **restored all three seats** in Safari.
+- **Quantity selected:** 3 seats. Expected stock delta: `-3` on booking and `+3` on cancellation. The user confirmed the behavior, but exact numerical before/after inventory values were not independently captured in the chat; do not substitute an inferred absolute count.
+- **Security:** Do not commit/browser-capture the one-time cancellation secret, test email, or raw private token.
+- **Automated checks:** [GitHub Actions CI run 47137209209](https://github.com/Muvriaa/global-ticket-capstone/actions/runs/47137209209) on commit `30144769db42a3cefc764f1e6d5f8b00fd2f1064` passed TypeScript/build/unit/UI/isolated D1 migration/local Worker+D1 integration/regression/concurrency/security steps.
+- **Limitations:** No sanitized screenshots, exact browser-reported API POST status, independent D1 pre/post row export, keyboard-only accessibility walk-through, or production v1.1 release are evidenced by this report. Automated CI does not replace a human code review.
