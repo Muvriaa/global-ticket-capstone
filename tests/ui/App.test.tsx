@@ -20,7 +20,7 @@ beforeEach(() => {
 });
 afterEach(() => { cleanup(); vi.resetAllMocks(); });
 
-describe('v1.0 React browser', () => {
+describe('v1.1 React browser', () => {
   it('does case-insensitive search and selects event', async () => {
     expect(filterEvents(fixtures, ' CON ')[0].id).toBe('evt-1');
     const u = userEvent.setup(); render(<App />);
@@ -53,12 +53,30 @@ describe('v1.0 React browser', () => {
     await waitFor(() => expect(screen.queryByLabelText('Reservation confirmation')).toBeNull());
     expect(vi.mocked(getEvents).mock.calls.length).toBeGreaterThanOrEqual(3);
   });
-  it('rejects quantity 3 at v1.0 boundary', async () => {
+  it('reserves and cancels three seats with an accurate receipt', async () => {
+    const u = userEvent.setup();
+    vi.mocked(createReservation).mockResolvedValue({ reservationId: 'r-3', cancelToken: 'group-private', seatCount: 3 });
+    vi.mocked(cancelReservation).mockResolvedValue(undefined);
+    render(<App />);
+    await u.click(await screen.findByRole('button', { name: /Concert/ }));
+    await u.type(screen.getByLabelText('Email'), 'group@example.com');
+    await u.clear(screen.getByLabelText(/Number of seats/));
+    await u.type(screen.getByLabelText(/Number of seats/), '3');
+    await u.click(screen.getByRole('button', { name: /^Reserve$/ }));
+    await waitFor(() => expect(createReservation).toHaveBeenCalledWith({
+      eventId: 'evt-1', email: 'group@example.com', seatCount: 3,
+    }));
+    expect(await screen.findByText(/Reserved 3 seat\(s\)/)).toBeTruthy();
+    await u.click(screen.getByRole('button', { name: /^Cancel reservation$/ }));
+    await waitFor(() => expect(cancelReservation).toHaveBeenCalledWith('r-3', 'group-private'));
+    await waitFor(() => expect(screen.queryByLabelText('Reservation confirmation')).toBeNull());
+  });
+  it('rejects quantity 6 at v1.1 boundary', async () => {
     const u = userEvent.setup(); render(<App />);
     await u.click(await screen.findByRole('button', { name: /Concert/ }));
     await u.type(screen.getByLabelText('Email'), 'student@example.com');
     await u.clear(screen.getByLabelText(/Number of seats/));
-    await u.type(screen.getByLabelText(/Number of seats/), '3');
+    await u.type(screen.getByLabelText(/Number of seats/), '6');
     // Browser-native min/max constraints may prevent submit before the handler runs.
     expect((screen.getByLabelText(/Number of seats/) as HTMLInputElement).validity.rangeOverflow).toBe(true);
     expect(createReservation).not.toHaveBeenCalled();
