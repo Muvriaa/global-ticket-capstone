@@ -9,7 +9,7 @@ export default defineConfig({
       { test: { name: 'concurrency', include: ['tests/integration/concurrency.test.ts'], ...http } },
       { test: { name: 'regression', include: ['tests/regression/**/*.test.ts'], ...http } },
       { test: { name: 'security', include: ['tests/security/**/*.test.ts'], ...http } },
-      { test: { name: 'smoke', include: ['tests/smoke/**/*.test.ts'], ...http } },
+      { test: { name: 'smoke', include: ['tests/smoke/**/*.test.ts'], ...http, env: { BASE_URL: process.env.BASE_URL ?? '' } } },
     ],
   },
 });
