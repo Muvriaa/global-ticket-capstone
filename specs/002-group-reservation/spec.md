@@ -1,14 +1,14 @@
 # Specification 002 — Version 1.1 Group Reservations
 
-**Status: DRAFT — PENDING FORMAL APPROVAL.**
+**Status: DRAFT — FOR STUDENT REVIEW. No independent reviewer is claimed.**
 
-**Change request:** CHG-001 — PENDING FORMAL APPROVAL.
+**Change request:** CHG-001 — proposed; student signoff on v1.1 criteria pending.
 
 **Course milestone:** Session 2, Step 2.
 
 **Proposed application release:** v1.1.0.
 
-Permission to save this draft was given in Telegram message 298, 2026-11-30 at 23:28 Asia/Ulaanbaatar. That permission is **not** ratification of CHG-001 or this specification, and does not authorize implementation, migration activation, production operations, or release. The verified and reviewed v1.0 production baseline and instructor-supervised release remain pending.
+Permission to save this draft was given in Telegram message 298, 2026-11-30 at 23:28 Asia/Ulaanbaatar. That permission was not then ratification of CHG-001 or this specification. **Update 2026-12-03:** the `v1.0.0` baseline is now deployed at commit `6d31964`; a one-seat historical reservation was created in production for migration compatibility and read-only smoke passed 6/6. See `docs/deployment-report.md`. The student reports the professor waived separate approval; no independent review is claimed. Student acceptance of v1.1 requirements and production migration/release controls remain separate gates.
 
 All requirements and acceptance criteria below describe proposed future outcomes, not measured test results.
 
@@ -34,7 +34,7 @@ Cancellation cancels the whole reservation. A failed reservation must not alloca
 - Inactive guidance: `instructor/v1.1-reference/UPGRADE.md` and its migration reference. These are not executable authorization or evidence.
 - Existing tests, CI workflow, browser/deployment reports, and rollback plan inform verification needs; historical v1.0 results are not v1.1 results.
 
-Professor Step 0 requires a supervised v1.0 production baseline before v1.1 work. This document is an advance draft for review, not evidence that Step 0 is complete. Resolve sequencing with the instructor before implementation. Reconcile applicable reviewed documentation into the authorized history without discarding existing work.
+Professor Lab 2 Step 0's baseline release was completed on 2026-12-03 and documented in `docs/deployment-report.md`; earlier paragraphs that described it as pending are superseded by that evidence. The reported waiver of additional approval does not create a fictitious code reviewer or imply approval of unsafe production operations. Reconcile the draft's requirements with a feature branch and real local-only v1.1 tests before proposing merge.
 
 ### Decisions proposed for formal approval
 
