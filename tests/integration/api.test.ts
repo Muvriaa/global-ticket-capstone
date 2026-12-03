@@ -52,7 +52,14 @@ describe('v1.1 Worker + local D1/KV integration', () => {
   it('rejects non-integer, omitted and out-of-range quantities without reducing stock', async () => {
     const id = await newTestEvent(5);
     for (const quantity of [undefined, null, 0, -1, 6, 2.5, '3', true, []]) {
-      expect((await api('/api/reservations', reservation(id, quantity as number))).status).toBe(400);
+      // The shared reservation() helper defaults undefined to 1, so construct
+      // the omitted-field case explicitly to test the real wire contract.
+      const request = quantity === undefined
+        ? { method: 'POST', body: JSON.stringify({
+            eventId: id, email: 'test.student@example.invalid',
+          }) }
+        : reservation(id, quantity as number);
+      expect((await api('/api/reservations', request)).status).toBe(400);
       expect((await api(`/api/events/${id}`)).body.remainingSeats).toBe(5);
     }
   });
