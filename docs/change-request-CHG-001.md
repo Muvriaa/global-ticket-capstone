@@ -47,8 +47,8 @@ Allow customers to reserve tickets for small groups without creating multiple se
 
 ## Approval Status
 
-**DRAFT — Not yet approved**
+**DRAFT FOR STUDENT REVIEW — additional approval waived according to student's report of instructor guidance**
 
-No Version 1.1 implementation or database migration is authorized by this document.
+The student reports the professor does not require additional external approval. This records a reported course-process waiver, not a fabricated independent review. The v1.1 specification/acceptance criteria still require an explicit student decision before changes are merged; no v1.1 production migration is authorized by this draft.
 
-The verified Version 1.0 release baseline and instructor-supervised production release remain pending.
+**Updated v1.0 prerequisite (2026-12-03):** `v1.0.0` at commit `6d31964` was deployed to the dedicated Ticket Capstone Cloudflare account. The live `/api/events`, `/api/config` and asset routes were verified, as were six read-only smoke tests. A dedicated historical one-seat reservation `res-29a63ffd-4c51-46c4-9c60-41ab075772cd` was created for compatibility testing; its event's remaining seats fell from 5 to 4. The cancellation secret is retained privately. See `docs/deployment-report.md`. This does **not** prove v1.1 works or mean a future production migration may run without a new release safety check.
