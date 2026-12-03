@@ -33,6 +33,7 @@ jobs:
       - run: npm run build
       - run: npm run test:unit
       - run: npm run test:ui
+      - run: npm run test:migration
       - name: Create throwaway .dev.vars
         run: |
           ADMIN_TOKEN="ci-$(openssl rand -hex 16)"
