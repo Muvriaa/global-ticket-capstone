@@ -1,10 +1,10 @@
 # Version 1.1 Change Impact Analysis — Session 2, Step 3
 
-**DRAFT — PENDING FORMAL REVIEW AND APPROVAL.**
+**DRAFT CHANGE IMPACT ANALYSIS — AWAITING STUDENT SIGNOFF; independent review not claimed.**
 
 Draft-save authorization: Telegram message 301, November 30, 2026, 23:33 Asia/Ulaanbaatar. This authorizes this document only, not CHG-001/specification ratification, implementation, migration, release, or settings changes.
 
-Repository: global-ticket-capstone. Draft branch: docs/chg001-proposal. Current application remains the v1.0 one-seat baseline. CHG-001, the v1.1 specification, and the verified/reviewed v1.0 production baseline remain **PENDING**. Professor Session 2 Step 0 requires the supervised production baseline before v1.1 work; preparing this draft does not satisfy that sequence. Resolve outstanding baseline/review requirements or obtain an explicit instructor sequencing decision before implementation.
+Repository: global-ticket-capstone. Draft branch: docs/chg001-proposal. Current production application remains the v1.0 one-seat baseline. **Update 2026-12-03:** the `v1.0.0` tag (`6d31964`) was deployed and smoke-tested; the one-seat historical reservation and actual deployment details are recorded in `docs/deployment-report.md`. CHG-001 and the v1.1 proposal remain under student review; none of the v1.1 tests or migration steps have been executed. The student reports the instructor waived further approval; no independent reviewer is recorded.
 
 ## 1. Sources and interpretation
 
@@ -15,7 +15,7 @@ Repository: global-ticket-capstone. Draft branch: docs/chg001-proposal. Current 
 - [Inactive upgrade guidance](../instructor/v1.1-reference/UPGRADE.md) and its inactive migration reference are instructional, not approval to copy or run them.
 - Ratified constitution 1.0.0 is recorded at commit 83e71bf on docs/constitution-v1; this draft branch still contains the starter text. Reconcile governing reviewed documentation before later implementation. Constitution ratification does not approve this feature.
 
-Source inspection establishes current implementation, not passing runtime verification. The table describes **future proposed changes and verification plans**, not completed work. Existing packaging notes and historical local evidence must not be treated as proof of a current production baseline or v1.1 results.
+Source inspection establishes current implementation, not passing runtime verification. The table describes **future proposed changes and verification plans**, not completed work. Earlier packaging notes do not capture the subsequently verified v1.0 production baseline. Refer to the dated deployment report for that baseline; no v1.1 implementation or test outcome is claimed.
 
 ## 2. Cross-cutting contract and compatibility decisions
 
@@ -55,13 +55,13 @@ No application tests, builds, installations, or migrations were run for this ana
 - **AC-10–12:** controlled UI input/pending/errors, actual keyboard journey 10 → 7 → 10, unchanged search/admin/KV and safe text rendering.
 - **AC-13–14:** stored integer/default constraints, privacy/security evidence, and recovery with an active four-seat reservation plus cancelled legacy row; full restoration exactly once, no lost or revived reservation.
 
-All mutation testing stays local, including fault injection, concurrency, migration rehearsals, and recovery tests. Production verification is GET-only smoke for page/assets, health, events, and public config. Any instructor-authorized baseline data creation is a separately approved course operation, not permission granted here.
+All mutation testing stays local, including fault injection, concurrency, migration rehearsals, and recovery tests. Production verification is GET-only smoke for page/assets, health, events, and public config. The one-time historical v1.0 baseline reservation was created and recorded on 2026-12-03; it is not permission for any further production write tests.
 
 Record expected versus actual values, command/procedure, fixture details, tested SHA, environment/tool/browser versions, status (passed/failed/blocked/not run), redacted evidence, and reviewer. Do not substitute mock UI evidence for D1 correctness.
 
 ## 5. Dependencies, gates, and release safety
 
-1. **GATE-01:** resolve pending baseline review and instructor-supervised v1.0 production baseline/course sequencing; obtain formal CHG-001/specification/decision approval and impact-analysis review. Create the authorized feature branch before source/migration changes and before generating the subsequent plan/tasks; review and approve those documents. No branch change is performed by this draft save.
+1. **GATE-01:** the v1.0 production release prerequisite is now evidenced in the deployment report; obtain student signoff on CHG-001/specification/DEC-01–04 and document the instructor's reported approval waiver and impact-analysis review. Create the authorized feature branch before source/migration changes and before generating the subsequent plan/tasks; review and approve those documents. No branch change is performed by this draft save.
 2. **GATE-02:** exact-revision CI and risk-appropriate local/browser evidence, independent human approval by an instructor or assigned reviewer as required by the course, and resolved findings. Verify branch protection where available; otherwise document the limitation and human enforcement. AI review cannot substitute for human approval.
 3. **GATE-03:** explicit release approval naming commit, scope, responsible owner, protected environment, ordered migration/compatible Worker/assets, lockfile/build evidence, D1 Time Travel bookmark, and rehearsed recovery. Green CI/merge is not release authorization.
 4. **Recovery:** distinguish expanded schema with no group rows from a database containing group reservations. With group data, use an approved quantity-aware corrective/compatible release, never unchanged v1.0 restoration of one seat. If writes must pause, use approved containment rather than destructive improvisation. Preserve and reconcile all post-bookmark reservations and cancellations before any restore; a bookmark alone does not guarantee safe recovery. Remote rollback/restore/reconciliation require explicit authorization. Rehearse locally, then use read-only production smoke after approved recovery.
@@ -70,7 +70,7 @@ Record expected versus actual values, command/procedure, fixture details, tested
 
 The original template's useful evidence requirements are retained here; no identifiers, approvals, or results are invented:
 
-- Frozen/verified v1.0 SHA/tag, browser evidence, supervised deployed version and production baseline: **PENDING**.
+- Frozen/verified v1.0 SHA/tag, browser evidence, deployed version and production baseline: **RECORDED** in `docs/deployment-report.md` (`v1.0.0` → `6d31964`; initial Worker version `a7a8da8f-581c-443a-a345-dd1e65cb8584`; deployed version after secret update to be rechecked).
 - Formal CHG-001/specification approval, reviewer, date, and decision references: **PENDING**.
 - Impact-analysis formal review: **PENDING**; message 301 authorizes this draft save only.
 - Implementation feature branch and PR: **not created by this task; PENDING**.
