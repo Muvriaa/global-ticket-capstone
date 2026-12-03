@@ -1,10 +1,13 @@
 # Version 1.1 — Production Release Notes
 
 **Release date:** 2026-12-03 (Asia/Ulaanbaatar)
-**Status:** **LIVE — student-confirmed guarded deployment success**. Raw remote Wrangler output was not pasted in full; exact new Worker deployment UUID is not yet captured.
+**Status:** **LIVE — student-confirmed guarded deployment success**, with a separately supplied Wrangler deployment listing confirming the new Worker version. Full remote build/migration logs were not pasted in full.
 **Repository release source:** `7f489080728bc7e07114f0764b14d4feef9476c5` (`main`, after PR #13)
 **Production URL:** https://global-ticket-capstone.miu-ticket-capstone-2024059.workers.dev
 **CI evidence:** https://github.com/Muvriaa/global-ticket-capstone/actions/runs/47141122789
+**New Cloudflare Worker version:** `dec607d6-cdbf-4d35-9485-fcbe66cb91b2` (100% traffic according to student's Wrangler output)
+**Deployment recorded:** 2026-12-03 15:43:45.316 UTC / 23:43:45 Asia/Ulaanbaatar (Wrangler deployment entry 15:43:46.837 UTC)
+**Version 1.0 previous Worker version:** `daaa3397-ff90-4398-9971-d9be744c7c52`
 
 ## What changed from v1.0
 
@@ -30,7 +33,7 @@ Historical v1.0 reservation `res-29a63ffd-4c51-46c4-9c60-41ab075772cd` remains t
 
 ## Evidence still to capture
 
-- Actual newly deployed Worker version UUID from `npx wrangler deployments list`.
+- **Completed:** The student supplied `npx wrangler deployments list` after deployment; it reported new Worker version `dec607d6-cdbf-4d35-9485-fcbe66cb91b2` at 100% traffic, as recorded above.
 - Exact fresh pre-migration D1 Time Travel bookmark stored locally (do not disclose the private SQL export or cancellation code).
 - Optional redacted raw smoke output and read-only inventory reconciliation result.
 - Dependency advisories and reviewer/approval process are separately tracked in `docs/deployment-report.md`. Do not claim independent review that did not occur.

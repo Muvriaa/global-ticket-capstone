@@ -88,7 +88,7 @@ The student executed read-only Wrangler commands **before** any v1.1 remote migr
 
 ## Version 1.1 production release — student-confirmed success (2026-12-03)
 
-**Status:** The student authorized updating the live Cloudflare site and D1 to Version 1.1, and subsequently reported `SUCCESS` after each of the two guarded Terminal scripts described below. This is a **student-reported execution outcome**, supported by the scripts' fail-fast conditions and CI; full raw Wrangler deployment logs, the final new deployment version UUID and the exact freshly captured Time Travel bookmark were **not supplied to this report**. They must not be invented.
+**Status:** The student authorized updating the live Cloudflare site and D1 to Version 1.1, and subsequently reported `SUCCESS` after each of the two guarded Terminal scripts described below. This is a **student-reported execution outcome**, supported by the scripts' fail-fast conditions and CI; full raw Wrangler build/migration logs and the exact freshly captured Time Travel bookmark were **not supplied to this report**. The student subsequently supplied the Wrangler deployments list, verifying the new Worker version below. They must not be invented.
 
 | Release control | Evidence / reported result |
 |---|---|
@@ -103,22 +103,22 @@ The student executed read-only Wrangler commands **before** any v1.1 remote migr
 | Production smoke | `npm run smoke` returned success (six GET routes per `tests/smoke/smoke.test.ts`); not write tests |
 | Production health | Guarded fetch of `GET /api/health` required HTTP success and `version === "1.1.0"` |
 | Read-only legacy-row follow-up | Deploy script queried `id,status,seat_count` for the historical reservation after publication; full SQL output not preserved in chat |
-| New Worker deployment UUID | Wrangler `deployments list` was run, but its output was not provided; **pending capture** |
+| New Worker deployment UUID | **`dec607d6-cdbf-4d35-9485-fcbe66cb91b2`**, 100% traffic per student-supplied `npx wrangler deployments list`; version created 2026-12-03 15:43:45.316 UTC; deployment entry 15:43:46.837 UTC |
 | Production write tests | **None.** Per instructor handout, all v1.1 reservation/cancellation mutation tests remain local |
 
 The Version 1.1 database upgrade and Worker/React deployment occurred in **two separate, explicitly authorized guarded steps**. The first script stopped unless the source commit, account, D1 UUID, sole pending migration `0002`, backup existence, legacy `active` status, event inventory (5 total / 4 remaining), bookmark retrieval, and post-migration `seat_count=1` assertion succeeded. The second stopped unless the expected source commit, remote D1 compatibility, `npm ci`, typecheck/build, deployment, production smoke, and health version `1.1.0` succeeded. The student reported `SUCCESS` after each script.
 
 **Safety and recovery:** Keep the historical v1.0 booking active and its cancellation code private. Do not execute an automatic D1 restore or roll back to v1.0 after v1.1 group bookings become possible; the old cancellation logic could restore only one seat. Prefer reviewed quantity-aware forward fixes. Preserve the original backup and bookmark as private evidence. The preflight observations in the previous section are historical and no longer describe the current migration state.
 
-**Follow-up evidence gaps:** Record the current Worker deployment version UUID, the exact bookmark file value (bookmark only, no SQL content), and optionally a redacted non-sensitive raw CI/smoke transcript. A fresh read-only inventory reconciliation using `seat_count` is advisable before final portfolio handoff. No extra production reservation write is required.
+**Follow-up evidence gaps:** The new Worker version UUID is now recorded above. Capture the exact bookmark file value (bookmark only, no SQL content), and optionally a redacted non-sensitive raw CI/smoke transcript. A fresh read-only inventory reconciliation using `seat_count` is advisable before final portfolio handoff. No extra production reservation write is required.
 
 ## Outstanding release evidence / controls
 > **Update after v1.1 publication:** The preflight notes and the "Next steps" section below originally described work pending before the 2026-12-03 upgrade. The **Version 1.1 production release** section above supersedes those prospective statuses. Where an item remains open, it is a documentation/evidence follow-up, not proof the release failed.
 
 
-- **Historical v1.0 reservation:** Created and verified via the production API on 2026-12-03. The dedicated event started with capacity 5, and the one-seat reservation left 4 seats. IDs and observation appear below; the private cancellation code is not included. Post-migration compatibility has **not** yet been tested.
-- **Current deployed version ID:** Confirmed pre-v1.1 as `daaa3397-ff90-4398-9971-d9be744c7c52` (2026-12-03 secret-change version). Record the new version after the approved v1.1 release.
-- **Time Travel:** Read-only preflight bookmark captured above; recheck immediately before the future v1.1 migration and evaluate rollback/data compatibility. Never imply a database restore is risk-free.
+- **Historical v1.0 reservation:** Created and verified via the production API on 2026-12-03. The dedicated event started with capacity 5, and the one-seat reservation left 4 seats. The guarded remote migration script was subsequently confirmed successful; its read-only post-migration assertion required the row to be active with `seat_count=1` and inventory 4. Private code is not included.
+- **Current deployed version ID:** `dec607d6-cdbf-4d35-9485-fcbe66cb91b2` (100% traffic in student-supplied listing). Previous v1.0 secret-change version: `daaa3397-ff90-4398-9971-d9be744c7c52`.
+- **Time Travel:** Earlier preflight bookmark recorded above; student-reported guarded migration script saved a fresh bookmark immediately before applying `0002`. Exact final value was kept locally and has not yet been copied into the release report. A database restore is **not** risk-free.
 - **Review/approval:** The student reports the professor said no additional approvals are needed. No independent human reviewer has been recorded; requirements/spec documents that say approval pending have not been silently marked approved.
 - **Dependency advisories:** `npm audit --omit=dev` reported zero production dependency vulnerabilities. Full `npm ci` audit reported six advisories (1 moderate, 3 high, 2 critical), which still require a documented risk decision. Avoid `npm audit fix --force` without review.
 - **Production mutation discipline:** Apart from the authorized initial schema and seed setup already performed, subsequent routine production checks are read-only. The dedicated baseline test reservation is the specific historical-data exception described in Lab 2 Step 0. All regular reservation and cancellation testing remains local.
@@ -126,8 +126,7 @@ The Version 1.1 database upgrade and Worker/React deployment occurred in **two s
 
 ## Next steps
 
-1. Preserve the historical v1.0 reservation; keep its private cancellation code outside Git. The read-only D1 baseline and current deployed Worker version are now recorded above.
-2. Capture a fresh D1 Time Travel bookmark immediately before migration, make a private data backup, and review the recovery/roll-forward plan.
-3. Obtain explicit release authorization for the proposed production migration/deploy even if instructor signoff requirements were waived.
-4. Apply only the backward-compatible `0002` migration and deploy the exact tested v1.1 release with controlled steps. Stop immediately on failure rather than running a naive v1.0 Worker rollback.
-5. Run production **read-only** checks: legacy `seat_count = 1`, event inventory, API health and assets, smoke tests, and current Worker deployment version.
+1. Preserve the historical v1.0 reservation and its private cancellation code outside Git; do not recreate or cancel this compatibility record.
+2. Complete the non-sensitive release evidence by extracting the exact fresh pre-migration bookmark from the student's private bookmark file and recording a redacted read-only inventory reconciliation result.
+3. Keep the private SQL backup outside the repository; never upload it into Git or the course Wiki.
+4. Continue with Lab 5 security, observability, incident and refactoring tasks. Avoid production reservation/cancellation write tests and unsafe v1.0 Worker rollback.
