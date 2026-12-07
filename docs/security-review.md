@@ -38,3 +38,9 @@
 3. Open browser locally using only keyboard, then narrow viewport; record observed PASS/FAIL rather than assuming.
 4. **Audit completed 2026-12-04:** zero production dependency findings, six dev-tool entries. See [audit report and proposed mitigations](dependency-audit-2026-12-04.md). A tested dependency-update branch and explicit residual-risk decision are still required.
 5. Use `npx wrangler tail` only for read-only operations after checking privacy; don't display or save request payloads, production secrets, private codes or emails.
+
+## Security dependency closeout — 2026-12-07
+
+**Superseding update for the dependency-risk row and Lab 5 item 4 above:** PR [#22](https://github.com/Muvriaa/global-ticket-capstone/pull/22) was merged to `main` at `956b2ae`. The project now declares `wrangler` `^4.171.0`, `vitest` `^5.1.2`, and `esbuild` `^0.28.2`, with an updated `package-lock.json`. The student reported `npm audit` and `npm audit --omit=dev` each returning **0 vulnerability entries** after the updates. The student reported successful local typecheck, build, unit, UI, migration, integration, regression, concurrency, and security suites. The PR clean-install GitHub Actions `ci-deploy` run [47766273034](https://github.com/Muvriaa/global-ticket-capstone/actions/runs/47766273034) completed **successfully**.
+
+These are current dependency-audit results, not a full penetration test or guarantee of future security. The student encountered a macOS ARM64 `workerd` installation/signature issue during the local upgrade, repaired the local executable without committing `node_modules`, and confirmed typecheck/tests afterward; the independent CI run is important reproducibility evidence. **Production logging release/deployment and the original instructor checklist comparison remain unverified**. Historical findings above are preserved as observations from December 3–4, not current open dependency findings.
