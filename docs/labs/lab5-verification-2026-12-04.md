@@ -53,3 +53,9 @@ Additional actual local application logs showed successful `GET /api/events` and
 2. The privacy-safe logging hardening has not been verified as deployed to production (see `docs/security-review.md`); do not equate GET-only smoke success with deployment of newer logging code.
 3. A sanitized log sample is now supplied for successful local requests; negative-path privacy behavior is only covered by existing tests, not an observed full runtime transcript.
 4. Final instructor grading requires checking the original course PDF/checklist against submitted evidence. No claim of complete Lab 5 signoff is made here.
+
+## Follow-up verification — 2026-12-07
+
+The earlier "remaining work" dependency finding describes the **2026-12-04 baseline**, not the current state. Dependency remediation was merged in [PR #22](https://github.com/Muvriaa/global-ticket-capstone/pull/22) (`956b2ae` on `main`): Wrangler 4.171.0, Vitest 5.1.2, and esbuild 0.28.2. The student reported **0** findings from both `npm audit` and `npm audit --omit=dev`, plus passing local typecheck, build, unit, UI, migration, integration (6/6), regression, concurrency and security tests. The clean GitHub Actions `ci-deploy` [run 47766273034](https://github.com/Muvriaa/global-ticket-capstone/actions/runs/47766273034) completed successfully before merge.
+
+During local dependency installation macOS killed a broken local `workerd` executable; the student repaired that local installation and reran checks. The fix was limited to untracked `node_modules` and is not a source/lockfile modification; CI passed independently. This update does **not** establish that privacy-hardened logging has been deployed to production, and it does not replace the professor's original six-session requirement checklist.

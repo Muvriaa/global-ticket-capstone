@@ -42,3 +42,9 @@ Recommended mitigations **until reviewed fixes are available**:
 - [Security review](security-review.md), [CI](https://github.com/Muvriaa/global-ticket-capstone/actions/runs/47146646615).
 - **Still open:** a tested security dependency-upgrade PR, human risk acceptance of any residual vulnerabilities, actual sanitized local logging transcript, and accessibility manual test.
 - No `npm audit fix`, dependency version change, remote migration, production deployment or rollback was performed in creating this report.
+
+## Remediation outcome — 2026-12-07 (supersedes pending status)
+
+The findings and pending controls above are preserved as the **2026-12-04 historical audit baseline**. Remediation has now been completed and merged through [PR #22](https://github.com/Muvriaa/global-ticket-capstone/pull/22) to `main` (`956b2ae`): `wrangler` `^4.171.0`, `vitest` `^5.1.2`, `esbuild` `^0.28.2`, with a synchronized lockfile. On the updated dependency tree the student observed `npm audit` → **0 vulnerabilities** and `npm audit --omit=dev` → **0 vulnerabilities**. This supersedes the statement "remediation pending" above for the current branch. It does not retrospectively alter the original six-entry audit result.
+
+Student-reported local checks passed after resolving a macOS ARM64 `workerd` executable issue: typecheck, build, unit, UI, migration, integration (6/6 with local ADMIN_TOKEN), regression, concurrency, and security. Independent clean-install GitHub Actions `ci-deploy` [run 47766273034](https://github.com/Muvriaa/global-ticket-capstone/actions/runs/47766273034) passed for the PR. No remote D1 migration or production deployment was performed as part of this dependency-remediation PR. Zero npm advisories are not a guarantee of zero application security risks; review/re-audit periodically.
