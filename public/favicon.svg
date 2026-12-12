@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Global Event Tickets">
+  <rect width="64" height="64" rx="15" fill="#641d39"/>
+  <path d="M12 33a19 19 0 0 1 19-19c7 0 12 3 15 7l-6 5c-2-3-5-4-9-4a11 11 0 1 0 0 22c3 0 6-1 8-3v-5h-9v-7h17v16a21 21 0 0 1-16 7A19 19 0 0 1 12 33Z" fill="#fff6ed"/>
+  <circle cx="52" cy="47" r="4" fill="#d8aa8d"/>
+</svg>
